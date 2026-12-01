@@ -1,0 +1,17 @@
+# Copy this file to <your ComfyUI folder>/extra_model_paths.yaml so ComfyUI reads the models from this repository's
+# models/ folder (the same folder AI Studio scans and downloads into). Change base_path if you moved it (AI_STUDIO_MODELS).
+#
+# Copia este archivo a <tu carpeta de ComfyUI>/extra_model_paths.yaml para que ComfyUI lea los modelos de la carpeta
+# models/ de este repositorio (la misma que AI Studio revisa y donde descarga). Cambia base_path si la moviste.
+ai_studio:
+  base_path: ../models   # relative to the ComfyUI folder, or an absolute path / relativo a ComfyUI, o una ruta absoluta
+  is_default: true
+  checkpoints: checkpoints/
+  diffusion_models: diffusion_models/
+  unet: unet/
+  text_encoders: text_encoders/
+  clip: clip/
+  clip_vision: clip_vision/
+  vae: vae/
+  loras: loras/
+  upscale_models: upscale_models/

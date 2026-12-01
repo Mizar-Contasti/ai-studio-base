@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/*
+ * Tema oscuro con acento naranja.
+ * - "amber-*" en las clases es el naranja de acento (#e99131 = amber-500).
+ * - "slate-*" son los grises: texto #e6e8eb (slate-100), secundario #8a94a6 (slate-400), línea #262d38 (slate-800).
+ * - Superficies con nombre: bg-canvas, bg-sunken, bg-panel, bg-elevated, bg-raised.
+ */
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-canvas: #0d1117;
+  --color-sunken: #0a0d12;
+  --color-panel: #161b22;
+  --color-elevated: #1c232c;
+  --color-raised: #262d38;
+
+  --color-amber-50: #fef7ee;
+  --color-amber-100: #fcecd6;
+  --color-amber-200: #f8d6ab;
+  --color-amber-300: #f3b871;
+  --color-amber-400: #eda048;
+  --color-amber-500: #e99131;
+  --color-amber-600: #d0771c;
+  --color-amber-700: #ad5d17;
+  --color-amber-800: #8b4a19;
+  --color-amber-900: #723e18;
+  --color-amber-950: #3e1e0a;
+
+  --color-slate-50: #f4f5f7;
+  --color-slate-100: #e6e8eb;
+  --color-slate-200: #d3d7de;
+  --color-slate-300: #b4bbc7;
+  --color-slate-400: #8a94a6;
+  --color-slate-500: #737d8f;
+  --color-slate-600: #4b5363;
+  --color-slate-700: #323a47;
+  --color-slate-800: #262d38;
+  --color-slate-900: #161b22;
+  --color-slate-950: #0d1117;
+}
+
+/* Vidrio: barra lateral, barra superior y paneles flotantes. */
+@utility glass {
+  background-color: rgb(22 27 34 / 0.84);
+  background-image: linear-gradient(145deg, rgb(22 27 34 / 0.92) 0%, rgb(13 17 23 / 0.78) 100%);
+  backdrop-filter: blur(14px);
+}
+
+/*
+ * Tarjeta: borde naranja suave, radio 12, panel con degradado y sombra con brillo naranja.
+ * Trae su propio borde, fondo y radio: no le sumes border-*, bg-* ni rounded-*.
+ * data-active="true" la marca como la seleccionada (borde y brillo más fuertes).
+ */
+@utility card {
+  border: 1px solid color-mix(in oklab, var(--color-amber-500) 22%, transparent);
+  border-radius: 12px;
+  background-color: rgb(22 27 34 / 0.88);
+  background-image: linear-gradient(145deg, rgb(22 27 34 / 0.95) 0%, rgb(13 17 23 / 0.82) 100%);
+  box-shadow:
+    0 16px 48px rgb(0 0 0 / 0.45),
+    0 0 20px color-mix(in oklab, var(--color-amber-500) 10%, transparent);
+
+  &[data-active='true'] {
+    border-color: color-mix(in oklab, var(--color-amber-500) 55%, transparent);
+    box-shadow:
+      0 16px 48px rgb(0 0 0 / 0.45),
+      0 0 28px color-mix(in oklab, var(--color-amber-500) 18%, transparent);
+  }
+
+  /* data-tone="ok": algo aprobado o terminado (borde verde). */
+  &[data-tone='ok'] {
+    border-color: color-mix(in oklab, var(--color-emerald-500) 40%, transparent);
+  }
+}
+
+/* Tarjeta que se puede pulsar: sube 2px al pasar el ratón. */
+@utility card-hover {
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--color-amber-500) 40%, transparent);
+  }
+}
+
+/* Papel de modal (components/ui/Modal.tsx). El radio va con data-shape: sheet 12, wide 24, hero 36. */
+@utility modal {
+  border: 1px solid color-mix(in oklab, var(--color-amber-500) 22%, transparent);
+  border-radius: 12px;
+  background-color: rgb(22 27 34 / 0.94);
+  background-image: linear-gradient(145deg, rgb(22 27 34 / 0.98) 0%, rgb(13 17 23 / 0.92) 100%);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 48px rgb(0 0 0 / 0.45),
+    0 0 20px color-mix(in oklab, var(--color-amber-500) 10%, transparent);
+
+  &[data-shape='wide'] {
+    border-radius: 24px;
+  }
+  &[data-shape='hero'] {
+    border-radius: 36px;
+    border-color: color-mix(in oklab, var(--color-amber-500) 35%, transparent);
+  }
+}
+
+/* Menú desplegable (selector de proyecto, selects propios): vidrio con borde naranja suave y sombra con brillo. */
+@utility popover {
+  border: 1px solid color-mix(in oklab, var(--color-amber-500) 22%, transparent);
+  background-color: rgb(22 27 34 / 0.96);
+  background-image: linear-gradient(145deg, rgb(22 27 34 / 0.98) 0%, rgb(13 17 23 / 0.94) 100%);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 48px rgb(0 0 0 / 0.45),
+    0 0 20px color-mix(in oklab, var(--color-amber-500) 10%, transparent);
+}
+
+/* Campo de texto: borde naranja suave; con foco, borde más fuerte y anillo de 2px. Úsalo con `border`. */
+@utility field {
+  border-color: color-mix(in oklab, var(--color-amber-500) 22%, transparent);
+  border-radius: 10px;
+
+  &:focus {
+    outline: none;
+    border-color: color-mix(in oklab, var(--color-amber-500) 50%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-amber-500) 12%, transparent);
+  }
+}
+
+@layer base {
+  /* Reserva siempre el hueco de la barra de desplazamiento: la página no cambia de ancho al aparecer. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-slate-100);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-raised);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-slate-700);
+  }
+}

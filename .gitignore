@@ -1,0 +1,45 @@
+# Local secrets and machine-specific config
+.env
+.env.*
+!.env.example
+*.lnk
+
+# Data, models, caches and tools (never commit)
+data/
+models/
+cache/
+logs/
+ComfyUI/
+trainers/
+studio_projects.json
+
+# Node and build artifacts
+studio_web/node_modules/
+studio_web/dist/
+studio_web/dist-*/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Media and model binaries
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.part
+
+# Editors
+.vscode/
+.idea/

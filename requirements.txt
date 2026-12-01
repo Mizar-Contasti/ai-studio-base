@@ -1,0 +1,24 @@
+# AI Studio Base - Python dependencies of the server (studio_server.py and its modules).
+#
+# 1) Install PyTorch FIRST, the CUDA build that matches your GPU and driver (see https://pytorch.org/get-started/locally/),
+#    for example:  pip install torch --index-url https://download.pytorch.org/whl/cu128
+#    (torch is needed by the voice models; it is not pinned here so pip does not replace your CUDA build.)
+# 2) Then:  pip install -r requirements.txt
+#
+# ComfyUI, ai-toolkit (LoRA training) and their models are installed separately, each in its own environment.
+
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.5
+python-multipart>=0.0.9   # file uploads (voice takes, catalogs)
+psutil>=5.9
+numpy>=1.26
+soundfile>=0.12
+pillow>=10.1
+openpyxl>=3.1             # .xlsx catalog import
+
+# Voice: Qwen3-TTS (imported as `qwen_tts`) for voice cloning and VoiceDesign
+qwen-tts
+
+# Transcription of voice takes (run with WHISPER_PYTHON, by default this same Python)
+faster-whisper>=1.0
